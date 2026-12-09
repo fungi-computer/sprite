@@ -5,6 +5,19 @@ drawing engine, so you do not write rendering code.
 
 ![The Sprite built-in catalog: pick a character, then change its expression, activity and size](docs/media/readme-sprite.png)
 
+## Why use it
+
+- Put an animated character in your app or game without writing a rendering
+  layer.
+- You set the limits: allowed origins, byte limits and request counts apply
+  before any character asset loads.
+- Load a character from a document URL or a local key your app installed, with a
+  React component or a plain player API.
+- Eight built-in looks through `renderStyle`: plain, pencil, manga, riso,
+  halftone, blueprint, CRT and watercolor.
+- Save and validate avatars, and mount decorative ink or mycelium drawings on
+  their own.
+
 ## Quick start
 
 Install it:
@@ -13,8 +26,8 @@ Install it:
 npm install @fungi.computer/sprite
 ```
 
-This illustrative React example configures the host's asset policy and lazy
-video renderer, then presents a character document:
+This React example configures the host's asset policy and lazy video renderer,
+then presents a character document:
 
 ```tsx
 import { createSprite } from "@fungi.computer/sprite";

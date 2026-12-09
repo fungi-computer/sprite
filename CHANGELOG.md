@@ -1,5 +1,13 @@
 # @fungi.computer/sprite
 
+## 0.2.4
+
+### Patch Changes
+
+- Changes since 0.2.3:
+
+  - fix(sprite): lead the readme with why to use it
+
 ## 0.2.3
 
 ### Patch Changes

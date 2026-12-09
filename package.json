@@ -1,6 +1,6 @@
 {
   "name": "@fungi.computer/sprite",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "author": "Levi <levi@technomancy.dev>",
   "description": "Typed renderer-bounded presentation for Fungi agents",
   "type": "module",
