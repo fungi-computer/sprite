@@ -1,6 +1,6 @@
 {
   "name": "@fungi.computer/sprite",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "author": "Levi <levi@technomancy.dev>",
   "description": "Typed renderer-bounded presentation for Fungi agents",
   "type": "module",
@@ -45,7 +45,7 @@
   "dependencies": {
     "effect": "4.0.2",
     "zod": "4.4.3",
-    "@fungi.computer/cairn": "0.1.1"
+    "@fungi.computer/cairn": "0.1.2"
   },
   "peerDependencies": {
     "react": "^18.2.0 || ^19.0.0"

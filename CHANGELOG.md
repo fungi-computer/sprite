@@ -1,5 +1,16 @@
 # @fungi.computer/sprite
 
+## 0.2.5
+
+### Patch Changes
+
+- Changes since 0.2.4:
+
+  - fix(tooling): pack each package once for every stranger proof
+
+- Updated dependencies
+  - @fungi.computer/cairn@0.1.2
+
 ## 0.2.4
 
 ### Patch Changes
