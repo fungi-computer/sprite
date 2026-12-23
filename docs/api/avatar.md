@@ -197,6 +197,84 @@ that schema, bound to the built-in catalog.
 
 ---
 
+### laterAvatarSchema
+
+```ts
+const laterAvatarSchema: ZodUnion<
+  readonly [
+    ZodObject<
+      {
+        v: ZodLiteral<1>;
+        character: ZodEnum<{
+          mushroom: "mushroom";
+          cat: "cat";
+          burger: "burger";
+        }>;
+        appearance: ZodRecord<
+          ZodString,
+          ZodUnion<readonly [ZodString, ZodNumber, ZodBoolean]>
+        >;
+        expression: ZodString;
+        renderStyle: ZodEnum<{
+          plain: "plain";
+          pencil: "pencil";
+          manga: "manga";
+          riso: "riso";
+          halftone: "halftone";
+          blueprint: "blueprint";
+          crt: "crt";
+          watercolor: "watercolor";
+        }>;
+      },
+      $strip
+    >,
+    ZodPipe<
+      ZodObject<
+        {
+          v: ZodLiteral<1>;
+          character: ZodString;
+          appearance: ZodRecord<ZodString, ZodJSONSchema>;
+          expression: ZodString;
+          renderStyle: ZodString;
+        },
+        $strip
+      >,
+      ZodTransform<
+        null,
+        {
+          v: 1;
+          character: string;
+          appearance: Record<string, JSONType>;
+          expression: string;
+          renderStyle: string;
+        }
+      >
+    >,
+    ZodPipe<
+      ZodObject<
+        {
+          v: ZodNumber;
+        },
+        $strip
+      >,
+      ZodTransform<
+        null,
+        {
+          v: number;
+        }
+      >
+    >,
+  ]
+>;
+```
+
+An avatar as a reader may meet it from a host of a later release. A field it
+does not know is dropped. A look it cannot draw is null, for the caller to
+replace with `seededAvatar`: a picture is no reason to refuse an Agent. What is
+saved is still checked by `avatarEnvelopeSchema`.
+
+---
+
 ### AGENT\_HUE\_MIN\_SHIFT
 
 ```ts

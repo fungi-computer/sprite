@@ -9,6 +9,7 @@ import {
   hexFromHsl,
   hslFromHex,
   hueDistance,
+  laterAvatarSchema,
   seededAvatar,
   parseAvatar,
   shiftHue,
@@ -52,6 +53,29 @@ const baseAvatar: Avatar = {
   expression: "normal",
   renderStyle: "plain",
 };
+
+describe("laterAvatarSchema", () => {
+  it("drops a field it does not know and keeps the look", () => {
+    expect(laterAvatarSchema.parse({ ...baseAvatar, hat: "tall" })).toEqual(
+      baseAvatar,
+    );
+  });
+
+  it.each([
+    { ...baseAvatar, character: "robot" },
+    { ...baseAvatar, renderStyle: "oil" },
+    { ...baseAvatar, appearance: { cap: { gradient: ["#fff"] } } },
+    { v: 2, model: "head.glb" },
+  ])("answers null for a look it cannot draw", (avatar) => {
+    expect(laterAvatarSchema.parse(avatar)).toBeNull();
+  });
+
+  it("refuses an avatar without a field it needs", () => {
+    expect(() =>
+      laterAvatarSchema.parse({ ...baseAvatar, renderStyle: undefined }),
+    ).toThrow();
+  });
+});
 
 describe("avatarEnvelopeSchema", () => {
   it("refuses an unknown character", () => {

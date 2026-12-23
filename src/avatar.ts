@@ -52,6 +52,26 @@ export const avatarEnvelopeSchema = z.strictObject({
 /** A parsed, envelope-valid Avatar v1 descriptor. */
 export type Avatar = z.infer<typeof avatarEnvelopeSchema>;
 
+/**
+ * An avatar as a reader may meet it from a host of a later release. A field it
+ * does not know is dropped. A look it cannot draw is null, for the caller to
+ * replace with `seededAvatar`: a picture is no reason to refuse an Agent. What
+ * is saved is still checked by `avatarEnvelopeSchema`.
+ */
+export const laterAvatarSchema = z.union([
+  z.object(avatarEnvelopeSchema.shape),
+  z
+    .object({
+      v: z.literal(1),
+      character: z.string().min(1),
+      appearance: z.record(z.string(), z.json()),
+      expression: z.string().min(1),
+      renderStyle: z.string().min(1),
+    })
+    .transform(() => null),
+  z.object({ v: z.number().refine((v) => v !== 1) }).transform(() => null),
+]);
+
 /** Pure per-character facts a catalog owner (e.g. `sprite-zdog`) supplies. */
 export type AvatarCatalogEntry = {
   /** Every control the character's document declares. */

@@ -1,5 +1,13 @@
 # @fungi.computer/sprite
 
+## 0.2.6
+
+### Patch Changes
+
+- Changes since 0.2.5:
+
+  - fix(agar): keep an Agent with a new look or right, and a recorded answer
+
 ## 0.2.5
 
 ### Patch Changes
