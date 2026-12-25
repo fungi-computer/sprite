@@ -1,5 +1,16 @@
 # @fungi.computer/sprite
 
+## 0.2.7
+
+### Patch Changes
+
+- Changes since 0.2.6:
+
+  - fix(sprite): fix README links
+
+- Updated dependencies
+  - @fungi.computer/cairn@0.1.3
+
 ## 0.2.6
 
 ### Patch Changes

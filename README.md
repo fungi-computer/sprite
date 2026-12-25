@@ -101,15 +101,15 @@ npm install @fungi.computer/sprite
 ```
 
 The package ships ESM only and depends on Effect, Zod, and
-[Cairn](../cairn/README.md) at runtime. React is an optional peer dependency,
-needed only for the `./react` entrypoint. The core entrypoint,
-`@fungi.computer/sprite`, exports the renderer-neutral player API.
+[Cairn](https://github.com/fungi-computer/cairn) at runtime. React is an
+optional peer dependency, needed only for the `./react` entrypoint. The core
+entrypoint, `@fungi.computer/sprite`, exports the renderer-neutral player API.
 `@fungi.computer/sprite/react` exports the React provider and component.
 `@fungi.computer/sprite/video` exports the optional video renderer. `./avatar`
 supplies avatar descriptors and catalog-aware validation. `./ink` and
 `./mycelium` mount decorative drawings independently of the character player.
-Zdog support ships as the separate [Sprite Zdog](../sprite-zdog/README.md)
-package.
+Zdog support ships as the separate
+[Sprite Zdog](https://github.com/fungi-computer/sprite-zdog) package.
 
 ## Core concepts
 
